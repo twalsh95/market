@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Production Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        .template-section {
+            display: none;
+        }
+        .template-section.active {
+            display: block;
+        }
+        input, textarea, select {
+            border-color: #d1d5db;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: 2px solid #4f46e5;
+            outline-offset: -1px;
+            border-color: #4f46e5;
+        }
+        .prose-style {
+            max-width: none;
+        }
+        .prose-style h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .prose-style label {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+        /* Add a subtle animation for new rows */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .new-row-animation {
+            animation: slideIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Promotional Video Pre-Production</h1>
+            <p class="text-slate-600 mt-2">A central hub for your project's planning assets.</p>
+        </header>
+        
+        <!-- Tabs -->
+        <div class="mb-8">
+            <div class="border-b border-gray-200">
+                <nav class="-mb-px flex space-x-4" aria-label="Tabs">
+                    <button id="tab-outline" class="tab-btn active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" onclick="showTab('outline')">Video Outline</button>
+                    <button id="tab-storyboard" class="tab-btn text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" onclick="showTab('storyboard')">Storyboard</button>
+                    <button id="tab-marketing" class="tab-btn text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" onclick="showTab('marketing')">Marketing Plan</button>
+                    <button id="tab-projection" class="tab-btn text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm" onclick="showTab('projection')">Projection Sheet</button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Video Outline Template -->
+            <section id="template-outline" class="template-section active prose-style">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label for="outline-title">Project Title</label>
+                            <input type="text" id="outline-title" class="w-full p-2 border rounded-md" placeholder="e.g., Aura Hydrate Pro Launch">
+                        </div>
+                        <div>
+                            <label for="outline-client">Client</label>
+                            <input type="text" id="outline-client" class="w-full p-2 border rounded-md" placeholder="e.g., Aura Wellness">
+                        </div>
+                         <div>
+                            <label for="outline-length">Video Length</label>
+                            <input type="text" id="outline-length" class="w-full p-2 border rounded-md" placeholder="e.g., 30 seconds">
+                        </div>
+                         <div>
+                            <label for="outline-audience">Target Audience</label>
+                            <input type="text" id="outline-audience" class="w-full p-2 border rounded-md" placeholder="e.g., Health-conscious millennials">
+                        </div>
+                         <div class="md:col-span-2">
+                            <label for="outline-message">Core Message</label>
+                            <textarea id="outline-message" class="w-full p-2 border rounded-md" rows="2" placeholder="The single most important takeaway."></textarea>
+                        </div>
+                         <div class="md:col-span-2">
+                            <label for="outline-cta">Call to Action (CTA)</label>
+                            <input type="text" id="outline-cta" class="w-full p-2 border rounded-md" placeholder="e.g., Pre-order now at website.com">
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 rounded-l-lg">Scene #</th>
+                                    <th scope="col" class="px-6 py-3">Time</th>
+                                    <th scope="col" class="px-6 py-3">Visuals</th>
+                                    <th scope="col" class="px-6 py-3">Audio</th>
+                                    <th scope="col" class="px-6 py-3">On-Screen Text</th>
+                                    <th scope="col" class="px-6 py-3 rounded-r-lg"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="outline-table-body">
+                                <!-- Scene rows will be added here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                     <button onclick="addOutlineScene()" class="mt-4 bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        + Add Scene
+                    </button>
+                </div>
+            </section>
+
+            <!-- Storyboard Template -->
+            <section id="template-storyboard" class="template-section prose-style">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label for="storyboard-project">Project</label>
+                            <input type="text" id="storyboard-project" class="w-full p-2 border rounded-md" placeholder="Project Name">
+                        </div>
+                        <div>
+                            <label for="storyboard-client">Client</label>
+                            <input type="text" id="storyboard-client" class="w-full p-2 border rounded-md" placeholder="Client Name">
+                        </div>
+                    </div>
+                    <div id="storyboard-panels" class="space-y-6">
+                        <!-- Storyboard panels will be added here -->
+                    </div>
+                    <button onclick="addStoryboardPanel()" class="mt-6 bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700">
+                        + Add Panel
+                    </button>
+                </div>
+            </section>
+
+            <!-- Marketing Plan Template -->
+            <section id="template-marketing" class="template-section prose-style">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2>1. Objective</h2>
+                    <textarea class="w-full p-2 border rounded-md" rows="3" placeholder="What is the primary goal of this campaign?"></textarea>
+                    
+                    <h2>2. Target Audience Persona</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label>Demographics</label><textarea class="w-full p-2 border rounded-md" rows="3" placeholder="Age, gender, location..."></textarea></div>
+                        <div><label>Psychographics</label><textarea class="w-full p-2 border rounded-md" rows="3" placeholder="Interests, values, habits..."></textarea></div>
+                    </div>
+                    
+                    <h2>3. Distribution Channels</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label>Primary Platforms</label><textarea class="w-full p-2 border rounded-md" rows="3" placeholder="e.g., Instagram Reels, YouTube Ads..."></textarea></div>
+                        <div><label>Secondary Platforms</label><textarea class="w-full p-2 border rounded-md" rows="3" placeholder="e.g., Company Website, Email..."></textarea></div>
+                    </div>
+                    
+                    <h2>4. Launch Strategy</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div><label>Phase 1 (Pre-Launch)</label><textarea class="w-full p-2 border rounded-md" rows="4" placeholder="Teaser images, countdowns..."></textarea></div>
+                        <div><label>Phase 2 (Launch Day)</label><textarea class="w-full p-2 border rounded-md" rows="4" placeholder="Coordinated push, influencer posts..."></textarea></div>
+                        <div><label>Phase 3 (Post-Launch)</label><textarea class="w-full p-2 border rounded-md" rows="4" placeholder="Paid ads, share UGC..."></textarea></div>
+                    </div>
+                    
+                    <h2>5. Key Performance Indicators (KPIs)</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div><label>Awareness</label><input type="text" class="w-full p-2 border rounded-md" placeholder="Views, Impressions, Reach"></div>
+                        <div><label>Engagement</label><input type="text" class="w-full p-2 border rounded-md" placeholder="Likes, Comments, Shares"></div>
+                        <div><label>Conversion</label><input type="text" class="w-full p-2 border rounded-md" placeholder="CTR, Sales, Leads"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projection Sheet Template -->
+            <section id="template-projection" class="template-section prose-style">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h2>A. Estimated Costs</h2>
+                    <div id="costs-table" class="space-y-2 mb-4">
+                        <!-- Cost items will be added here -->
+                    </div>
+                    <button onclick="addCostItem()" class="text-sm bg-gray-200 text-gray-700 font-semibold py-1 px-3 rounded-md hover:bg-gray-300">+ Add Item</button>
+
+                    <div class="mt-4 p-4 bg-slate-100 rounded-lg">
+                        <div class="flex justify-between items-center text-sm"><span>Subtotal:</span> <span id="costs-subtotal">$0.00</span></div>
+                        <div class="flex justify-between items-center text-sm mt-1"><span>Contingency (10%):</span> <span id="costs-contingency">$0.00</span></div>
+                        <div class="flex justify-between items-center font-bold text-base mt-2 pt-2 border-t"><span>Total Estimated Cost:</span> <span id="costs-total">$0.00</span></div>
+                    </div>
+
+                    <h2 class="mt-8">B. Projected Performance & Revenue</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label>Ad Spend ($)</label><input type="number" id="proj-ad-spend" class="w-full p-2 border rounded-md" placeholder="7500" oninput="calculateProjections()"></div>
+                        <div><label>Cost Per Mille (CPM, $)</label><input type="number" id="proj-cpm" class="w-full p-2 border rounded-md" placeholder="10" oninput="calculateProjections()"></div>
+                        <div><label>Click-Through Rate (CTR, %)</label><input type="number" id="proj-ctr" class="w-full p-2 border rounded-md" placeholder="2.5" oninput="calculateProjections()"></div>
+                        <div><label>Conversion Rate (CVR, %)</label><input type="number" id="proj-cvr" class="w-full p-2 border rounded-md" placeholder="3.5" oninput="calculateProjections()"></div>
+                         <div><label>Price Per Unit ($)</label><input type="number" id="proj-price" class="w-full p-2 border rounded-md" placeholder="79.99" oninput="calculateProjections()"></div>
+                    </div>
+                    <div class="mt-4 p-4 bg-slate-100 rounded-lg space-y-2 text-sm">
+                        <div class="flex justify-between items-center"><span>Total Impressions:</span> <span id="proj-impressions">0</span></div>
+                        <div class="flex justify-between items-center"><span>Total Clicks to Website:</span> <span id="proj-clicks">0</span></div>
+                        <div class="flex justify-between items-center"><span>Total Projected Sales (Units):</span> <span id="proj-sales-units">0</span></div>
+                         <div class="flex justify-between items-center font-bold mt-2 pt-2 border-t"><span>Total Projected Revenue:</span> <span id="proj-revenue">$0.00</span></div>
+                    </div>
+
+                    <h2 class="mt-8">C. Projected Return on Investment (ROI)</h2>
+                    <div class="p-6 bg-indigo-600 text-white rounded-lg text-center">
+                        <div class="text-sm uppercase tracking-wider">Projected ROI</div>
+                        <div id="proj-roi" class="text-4xl md:text-5xl font-bold mt-2">0.00%</div>
+                        <div class="text-indigo-200 mt-2">Net Profit: <span id="proj-net-profit">$0.00</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- Tab Management ---
+        const tabs = document.querySelectorAll('.tab-btn');
+        const sections = document.querySelectorAll('.template-section');
+
+        function showTab(tabName) {
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.id === `tab-${tabName}`) {
+                    tab.classList.add('active');
+                }
+            });
+            sections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === `template-${tabName}`) {
+                    section.classList.add('active');
+                }
+            });
+        }
+
+        // --- Video Outline ---
+        let outlineSceneCount = 0;
+        function addOutlineScene(isInitial = false) {
+            outlineSceneCount++;
+            const tableBody = document.getElementById('outline-table-body');
+            const row = document.createElement('tr');
+            row.className = 'bg-white border-b';
+            if (!isInitial) row.classList.add('new-row-animation');
+            
+            row.innerHTML = `
+                <td class="px-6 py-4 font-medium text-gray-900">${outlineSceneCount}</td>
+                <td class="px-6 py-4"><input type="text" class="w-20 p-1 border rounded" placeholder="0-5s"></td>
+                <td class="px-6 py-4"><textarea class="w-full p-1 border rounded" rows="2" placeholder="Description of shot..."></textarea></td>
+                <td class="px-6 py-4"><textarea class="w-full p-1 border rounded" rows="2" placeholder="Dialogue, music, SFX..."></textarea></td>
+                <td class="px-6 py-4"><input type="text" class="w-full p-1 border rounded" placeholder="Text overlay..."></td>
+                <td class="px-6 py-4"><button onclick="removeRow(this)" class="text-red-500 hover:text-red-700">&times;</button></td>
+            `;
+            tableBody.appendChild(row);
+        }
+
+        function removeRow(button) {
+            const row = button.closest('tr');
+            row.remove();
+            // Note: This doesn't re-number scenes for simplicity.
+        }
+
+        // --- Storyboard ---
+        let storyboardPanelCount = 0;
+        function addStoryboardPanel(isInitial = false) {
+            storyboardPanelCount++;
+            const panelsContainer = document.getElementById('storyboard-panels');
+            const panel = document.createElement('div');
+            panel.className = 'border rounded-lg p-4';
+            if (!isInitial) panel.classList.add('new-row-animation');
+
+            const panelId = `panel-${storyboardPanelCount}`;
+
+            panel.innerHTML = `
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold">Panel ${storyboardPanelCount}</h3>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-red-500 hover:text-red-700 font-bold">&times; Remove</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center bg-gray-50 h-64">
+                         <img id="img-${panelId}" class="max-h-full max-w-full hidden"/>
+                         <div id="placeholder-${panelId}" class="text-center text-gray-400">
+                             <svg class="mx-auto h-12 w-12" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                             <p class="mt-2">Upload an image</p>
+                             <input type="file" class="sr-only" id="upload-${panelId}" accept="image/*" onchange="previewImage('${panelId}')">
+                             <button type="button" onclick="document.getElementById('upload-${panelId}').click()" class="mt-2 text-sm bg-white py-1 px-3 border border-gray-300 rounded-md shadow-sm font-medium text-gray-700 hover:bg-gray-50">Select File</button>
+                         </div>
+                    </div>
+                    <div>
+                        <label class="font-semibold">Shot Description</label>
+                        <textarea class="w-full p-2 border rounded-md mb-2" rows="4" placeholder="Shot: Medium Close-Up&#10;Action: Character smiles.&#10;Notes: Soft lighting..."></textarea>
+                        <label class="font-semibold">Audio / Dialogue / VO</label>
+                        <textarea class="w-full p-2 border rounded-md" rows="3" placeholder="VO: 'And it all changed...'&#10;SFX: Gentle whoosh"></textarea>
+                    </div>
+                </div>
+            `;
+            panelsContainer.appendChild(panel);
+        }
+
+        function previewImage(panelId) {
+            const input = document.getElementById(`upload-${panelId}`);
+            const img = document.getElementById(`img-${panelId}`);
+            const placeholder = document.getElementById(`placeholder-${panelId}`);
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- Projection Sheet ---
+        function addCostItem(category = '', item = '', cost = '', isInitial = false) {
+            const container = document.getElementById('costs-table');
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'grid grid-cols-12 gap-2 items-center';
+            if (!isInitial) itemDiv.classList.add('new-row-animation');
+
+            itemDiv.innerHTML = `
+                <div class="col-span-4"><input type="text" class="cost-category w-full p-1 border rounded" placeholder="Category" value="${category}"></div>
+                <div class="col-span-5"><input type="text" class="cost-item w-full p-1 border rounded" placeholder="Item Description" value="${item}"></div>
+                <div class="col-span-2"><input type="number" class="cost-value w-full p-1 border rounded" placeholder="0" value="${cost}" oninput="calculateCosts()"></div>
+                <div class="col-span-1 text-right"><button onclick="this.parentElement.parentElement.remove(); calculateCosts();" class="text-red-500 hover:text-red-700">&times;</button></div>
+            `;
+            container.appendChild(itemDiv);
+        }
+        
+        function calculateCosts() {
+            const costs = document.querySelectorAll('.cost-value');
+            let subtotal = 0;
+            costs.forEach(cost => {
+                subtotal += parseFloat(cost.value) || 0;
+            });
+            const contingency = subtotal * 0.10;
+            const total = subtotal + contingency;
+
+            document.getElementById('costs-subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('costs-contingency').textContent = formatCurrency(contingency);
+            document.getElementById('costs-total').textContent = formatCurrency(total);
+            calculateProjections(); // Recalculate ROI when costs change
+        }
+        
+        function calculateProjections() {
+            const adSpend = parseFloat(document.getElementById('proj-ad-spend').value) || 0;
+            const cpm = parseFloat(document.getElementById('proj-cpm').value) || 0;
+            const ctr = parseFloat(document.getElementById('proj-ctr').value) || 0;
+            const cvr = parseFloat(document.getElementById('proj-cvr').value) || 0;
+            const price = parseFloat(document.getElementById('proj-price').value) || 0;
+
+            const impressions = cpm > 0 ? (adSpend / cpm) * 1000 : 0;
+            const clicks = impressions * (ctr / 100);
+            const salesUnits = clicks * (cvr / 100);
+            const revenue = salesUnits * price;
+            
+            document.getElementById('proj-impressions').textContent = Math.round(impressions).toLocaleString();
+            document.getElementById('proj-clicks').textContent = Math.round(clicks).toLocaleString();
+            document.getElementById('proj-sales-units').textContent = Math.round(salesUnits).toLocaleString();
+            document.getElementById('proj-revenue').textContent = formatCurrency(revenue);
+
+            const totalCostText = document.getElementById('costs-total').textContent;
+            const totalCost = parseFloat(totalCostText.replace(/[^0-9.-]+/g,"")) || 0;
+            
+            const netProfit = revenue - totalCost;
+            const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+            document.getElementById('proj-net-profit').textContent = formatCurrency(netProfit);
+            document.getElementById('proj-roi').textContent = `${roi.toFixed(2)}%`;
+        }
+
+        function formatCurrency(value) {
+            return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+        }
+
+
+        // --- Initialize Page ---
+        window.onload = function() {
+            // Add some default rows to get started
+            addOutlineScene(true);
+            addOutlineScene(true);
+            addStoryboardPanel(true);
+            addCostItem('Pre-Production', 'Scripting & Storyboarding', '1500', true);
+            addCostItem('Production', 'Crew, Talent, Equipment', '4500', true);
+            addCostItem('Post-Production', 'Editing, Sound, Music', '2500', true);
+            addCostItem('Distribution', 'Paid Ad Spend & Influencers', '11500', true);
+            calculateCosts();
+        };
+
+    </script>
+</body>
+</html>
